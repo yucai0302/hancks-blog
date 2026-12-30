@@ -1,0 +1,286 @@
+/* 复刻 trinkle23897.github.io 的纸墨极简风格 · 本地 demo
+   设计 token 与原站保持一致：纸白底、墨色字、蓝灰强调色、无卡片无阴影 */
+
+:root {
+  --paper: #fff;
+  --ink: #20252b;
+  --body: #434b54;
+  --muted: #68737d;
+  --faint: #e9edef;
+  --wash: #f4f7f8;
+  --accent: #356982;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #181c21;
+  --ink: #f1f3f4;
+  --body: #d6dadd;
+  --muted: #a0abb5;
+  --faint: #31373e;
+  --wash: #232a31;
+  --accent: #91c8df;
+}
+* { box-sizing: border-box }
+html { scrollbar-gutter: stable; scroll-behavior: smooth }
+body {
+  --measure: 42rem;
+  margin: auto;
+  width: min(var(--measure), 100% - 3rem);
+  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+h1, h2, h3, h4, h5, p, ul, ol, figure { margin: 0 }
+h1, h2, h3 { font-weight: 600; text-wrap: pretty }
+ul { list-style: none; padding: 0 }
+a { color: inherit; text-decoration: none; text-underline-offset: .22em }
+a:hover, button:hover, [aria-current] { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+:target { scroll-margin-top: 2rem }
+button, input { font: inherit; color: inherit; background: none; padding: 0; border: 0 }
+button { display: grid; place-items: center; min-width: 2.5rem; min-height: 2.75rem; cursor: pointer }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+time { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap }
+
+/* Masthead */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 0 1.5rem;
+  border-bottom: 1px solid var(--faint);
+}
+#app { display: contents }
+.brand {
+  font: bold 1.95rem/1.2 Courier, "Courier New", monospace;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.brand:hover { color: var(--ink) }
+.site-nav { display: flex; align-items: center; color: var(--body); margin-right: -.8rem }
+.site-nav > * { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50% }
+.site-nav svg { width: 1.15rem; height: 1.15rem }
+.site-nav > :is(:hover, [aria-current]) { background: var(--wash) }
+:root:not([data-theme]) .site-nav button.theme-toggle, :root:not([data-theme=dark]) .sun, [data-theme=dark] .moon { display: none }
+
+/* Post lists */
+.posts { padding-block: 3rem }
+.posts > li + li { margin-top: 3.75rem }
+.entry { display: block }
+.posts h2 { font-size: 1.25rem; line-height: 1.5 }
+.posts p, .post-head p { margin-top: .5rem; color: var(--body); line-height: 1.75; text-wrap: pretty }
+.meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; margin-top: .75rem; color: var(--muted); font-size: .8125rem }
+.meta a { color: var(--accent) }
+.meta a:hover { text-decoration: underline }
+.meta > * + *::before { content: "·"; margin-right: .75rem; color: var(--muted) }
+
+/* Archive */
+.archive { display: grid; grid-template-columns: 7.5rem 1fr; align-items: baseline; padding: 1.5rem 0 }
+.archive + .archive { border-top: 1px solid var(--faint) }
+.archive h2 { font-size: 1.35rem }
+.archive time { font-size: .875rem }
+.archive li { display: flex; gap: 1.7rem; align-items: baseline; padding: .45rem 0 }
+.archive li a:hover { color: var(--accent) }
+.archive-month { display: grid; grid-template-columns: 3.2rem 1fr; align-items: baseline }
+.archive-month + .archive-month { margin-top: 1rem }
+.archive-month h3 { font-size: .95rem; font-weight: 600; color: var(--body) }
+.archive-month li:first-child { padding-top: 0 }
+.repo-owner { font-weight: 400; color: var(--muted) }
+.posts .meta > * + *::before { margin-right: .75rem }
+main > .archive:first-child { margin-top: 2rem }
+
+/* Topics (分类筛选) */
+.topics { display: flex; flex-wrap: wrap; gap: 1.7rem; padding: 1.4rem 0; border-bottom: 1px solid var(--faint); margin-top: 2rem }
+.topics a { display: inline-flex; align-items: baseline; gap: .35rem; white-space: nowrap }
+.topics span { color: var(--muted); font: .8em var(--mono) }
+.topics a[aria-current] { color: var(--accent) }
+
+.missing { margin: 5rem auto; text-align: center }
+.missing h1 { font-size: 4rem }
+.missing a { color: var(--accent) }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.3rem;
+  font-size: .84rem;
+  color: var(--muted);
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--faint);
+}
+footer a:hover { color: var(--accent) }
+footer .to-top { margin-left: auto }
+footer .like-btn { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; min-height: 0; cursor: pointer; font-size: inherit; font-variant-numeric: tabular-nums }
+footer .like-btn:hover { color: var(--accent) }
+footer .like-btn.burst { color: var(--accent) }
+footer .like-btn svg { width: .95rem; height: .95rem; transition: transform .25s }
+footer .like-btn.burst svg { transform: scale(1.3) }
+
+/* Reading */
+.post-head { margin: 3rem 0 }
+h1 { font-size: clamp(1.7rem, 4vw, 2rem); line-height: 1.4; text-wrap: balance }
+.post-head p { font-size: 1.05rem }
+.prose { color: var(--body); font-size: 1.0625rem; line-height: 1.95; overflow-wrap: anywhere }
+.prose > * { margin-block: 1.25em }
+.prose > :first-child { margin-top: 0 }
+.prose :is(h2,h3,h4,h5) { margin: 1.85em 0 .7em; line-height: 1.5; color: var(--ink) }
+.prose h2 { font-size: 1.45em }
+.prose h3 { font-size: 1.2em }
+.prose h4 { font-size: 1.08em }
+.prose h5 { font-size: 1em }
+.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px }
+.prose a:hover { text-decoration-thickness: 2px }
+.prose strong { color: var(--ink) }
+.prose ul, .prose ol { padding-left: 1.6em }
+.prose ul { list-style: disc }
+.prose ol { list-style: decimal }
+.prose li { margin-block: .4em }
+.prose hr { width: 20%; margin: 2.5em auto; border: 0; border-top: 1px solid var(--faint) }
+.prose blockquote { margin-inline: 0; border-left: 2px solid var(--faint); padding-left: 1em; color: var(--muted) }
+.prose figure { margin-block: 1.7em }
+.prose img { display: block; max-width: 100%; height: auto; margin: auto; border-radius: .25rem }
+.prose figcaption { margin-top: .75em; text-align: center; color: var(--muted); font-size: .84em }
+.prose code { font: .88em/1.7 var(--mono) }
+.prose :not(pre) > code { background: var(--wash); border-radius: 4px; padding: .13em .32em }
+.prose pre, .prose table, .katex:has([display=block]) { display: block; overflow-x: auto; line-height: 1.65 }
+.prose pre { padding: 1rem 1.25rem; border-radius: .4rem; background: #282a36; color: #f8f8f2; tab-size: 4 }
+.prose pre code { font: .88em/1.65 var(--mono); background: none; padding: 0; color: inherit }
+.prose table { font-size: .9em; border-collapse: collapse; overflow-wrap: normal }
+.prose :is(th, td) { text-align: left; padding: .6em 1em; border-bottom: 1px solid var(--faint) }
+.prose th { background: var(--wash) }
+.katex:has([display=block]) { padding-block: .6em }
+.adjacent { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3.5rem; padding: 1.7rem 0; border-top: 1px solid var(--faint); gap: 1rem }
+.adjacent a { font-weight: 500 }
+.adjacent small { display: block; color: var(--muted); font-weight: normal; margin-bottom: .3em }
+.adjacent a[rel=next] { grid-column: 2; text-align: right }
+
+/* 代码高亮（Dracula 配色，与参考站 pre 底色一致） */
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name, .hljs-tag { color: #ff79c6 }
+.hljs-string, .hljs-attr, .hljs-symbol, .hljs-bullet, .hljs-addition { color: #f1fa8c }
+.hljs-comment, .hljs-quote, .hljs-deletion { color: #6272a4 }
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable { color: #bd93f9 }
+.hljs-title, .hljs-section, .hljs-attribute { color: #50fa7b }
+.hljs-type, .hljs-class .hljs-title, .hljs-title.class_ { color: #8be9fd }
+.hljs-meta, .hljs-link { color: #ffb86c }
+.hljs-emphasis { font-style: italic }
+.hljs-strong { font-weight: bold }
+
+/* TOC 右侧栏（≥42rem 时启用，与参考站相同布局：正文居中，目录吸附右侧） */
+.toc { color: var(--body); font-size: .925rem; overflow-wrap: anywhere }
+.toc h2 { color: var(--ink); font-size: 1em; margin-bottom: .6rem }
+.toc ul ul { padding-left: 1em }
+.toc li a, .toc li button { display: block; width: 100%; min-width: 0; min-height: 0; text-align: left; padding-block: .25em; line-height: inherit; cursor: pointer }
+.toc li a:hover, .toc li button:hover { color: var(--accent) }
+.toc :is(a, button)[aria-current] { font-weight: 500; color: var(--accent) }
+.skip-toc { float: right; color: var(--accent); font-size: .875rem }
+@media (width < 42rem) {
+  .toc { border-block: 1px solid var(--faint); padding-block: 1.25rem; margin-bottom: 2rem }
+}
+@media (min-width: 42rem) {
+  body.has-toc {
+    --rail: min(26vw, 14.5rem);
+    display: grid;
+    grid-template-columns: 100% var(--rail);
+    width: min(var(--measure), 100% - 3rem - var(--rail));
+    margin-right: max(1.5rem + var(--rail), (100% - var(--measure)) / 2);
+  }
+  body.has-toc .masthead, body.has-toc .post-head, body.has-toc main, body.has-toc footer { grid-column: 1; min-width: 0 }
+  body.has-toc .skip-toc { display: none }
+  body.has-toc .toc {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 2 / 5;
+    position: sticky;
+    align-self: start;
+    top: 1.5rem;
+    margin-top: 3rem;
+    padding-left: clamp(1.25rem, 3.25vw, 2.5rem);
+    max-height: calc(100vh - 3rem);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  body.has-toc .toc > ul { position: relative; overflow-y: auto; scrollbar-width: thin }
+}
+
+/* HTML 文章内嵌 iframe */
+.html-frame { width: 100%; border: 1px solid var(--faint); border-radius: .5rem; background: var(--paper); height: calc(100vh - 13rem); min-height: 480px; display: block }
+.html-note { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .75rem; font-size: .8125rem; color: var(--muted) }
+.html-note a { color: var(--accent) }
+
+/* 关于页 / 开源项目页 */
+/* 参考 trinkle23897.github.io/cv/：左侧介绍文字 + 右侧 250px 方形圆角头像 */
+.about-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2.25rem; margin: 3rem 0 2.5rem }
+.about-intro { min-width: 0 }
+.about-head h1 { font-size: clamp(1.7rem, 4vw, 2rem); line-height: 1.4 }
+.about-tagline { margin-top: .8rem; font-size: 1.05rem; color: var(--body); line-height: 1.75 }
+.about-desc { margin-top: .5rem; color: var(--body); line-height: 1.75; text-wrap: pretty }
+.about-avatar { width: 250px; height: 250px; flex: none; display: block; object-fit: cover; border-radius: 15px }
+.about-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; list-style: none; padding-left: 0 }
+.about-tags li { margin: 0; font: .8em var(--mono); color: var(--muted); border: 1px solid var(--faint); border-radius: 999px; padding: .1em .7em }
+.prose .contact-list { padding-left: 0; list-style: none }
+.prose .contact-list li { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: baseline; padding: .55rem 0; border-bottom: 1px solid var(--faint); margin: 0 }
+.prose .contact-list .who { color: var(--ink); font-weight: 500; min-width: 6.5rem }
+.prose .contact-list .via { font-size: .85em; color: var(--muted); font-family: var(--mono) }
+.copy-btn { display: inline-grid; min-width: 0; min-height: 0; padding: .1em .55em; border: 1px solid var(--faint); border-radius: 4px; font-size: .72em; color: var(--muted); cursor: pointer }
+.copy-btn:hover { color: var(--accent); border-color: var(--accent) }
+.like-toast { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-size: .85rem; padding: .6rem .9rem; border-radius: .5rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 60 }
+.like-toast.show { opacity: 1; transform: translateX(-50%) translateY(-.35rem) }
+html[data-theme=dark] .prose pre { background: #282a36; color: #f8f8f2 }
+
+/* Search */
+dialog {
+  width: min(36rem, 100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--faint);
+  border-radius: .75rem;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1rem 5rem #1719102e;
+}
+dialog::backdrop { background: #15191859 }
+dialog form { display: flex; gap: 1rem; padding: .6rem 1rem .6rem 1.5rem; align-items: center; border-bottom: 1px solid var(--faint) }
+dialog input:focus { outline: 0 }
+dialog input { flex: 1; min-width: 0 }
+.results { padding: .75rem; max-height: 55vh; overflow-y: auto }
+.results a { display: block; padding: .65rem .75rem; border-radius: .3rem }
+.results a:hover, .results a[aria-selected=true] { background: var(--wash) }
+.results small { display: block; color: var(--muted); overflow-wrap: anywhere }
+.results .none { padding: .9rem .75rem; color: var(--muted); font-size: .9rem }
+
+@media (max-width: 52rem) {
+  footer { font-size: .75rem; gap: .75rem }
+  footer > span { width: 100% }
+}
+@media (max-width: 600px) {
+  .masthead { padding: 2.5rem 0 .75rem }
+  .posts { padding-block: 2.5rem }
+  .posts > li + li { margin-top: 3rem }
+  .posts p { font-size: .95rem }
+  .archive { display: block; padding-block: 1.1rem }
+  .archive-month:first-child { margin-top: .6rem }
+  .archive-month { grid-template-columns: 2.8rem 1fr }
+  .archive li { gap: 1rem }
+  .topics { gap: .85rem; font-size: .92rem }
+  .post-head { margin: 2rem 0 }
+  .post-head p { font-size: 1rem }
+  .about-head { flex-direction: column-reverse; gap: 1.25rem; margin: 2rem 0 1.75rem }
+  .about-avatar { width: 160px; height: 160px }
+  .prose { font-size: 1.05rem; line-height: 1.9 }
+  .prose h2 { font-size: 1.4em }
+  .prose h3 { font-size: 1.18em }
+}
+@media (max-width: 32rem) {
+  .masthead { flex-direction: column; gap: .75rem; align-items: flex-start }
+  .site-nav { margin-right: 0 }
+  .meta:has(.views:not([hidden])) > *::before { content: none }
+}
+@media (max-width: 420px) {
+  body { width: calc(100% - 2.5rem) }
+  .brand { font-size: 1.65rem }
+}
