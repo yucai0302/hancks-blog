@@ -15,12 +15,33 @@
   var CONTACT_EMAIL = 'liuhancks@gmail.com';
   var WECHAT_ID = 'AC_goldenLegend';
   var SITE_LAUNCH = '2026-08-17';
+  /* 真实阅读量计数：Abacus 免费计数器（按 slug 累加，data.js 里的 views 作为历史基数） */
+  var VIEWS_API = 'https://abacus.jasoncameron.dev';
+  var VIEWS_NS = 'hancks-blog';
+  var VIEWS_CACHE_KEY = 'hancks_views_v1';
+  var VIEWS_TTL = 3 * 60 * 1000; // 列表页计数缓存 3 分钟，避免频繁请求
 
   var articles = DATA.articles.slice();
   var bySlug = {};
   articles.forEach(function (a) { bySlug[a.slug] = a; });
   var catLabel = { other: '其他' };
   DATA.categories.forEach(function (c) { catLabel[c.key] = c.label; });
+
+  /* ---------------- 阅读量本地缓存 + 基数 ---------------- */
+  var viewCache = {}; // slug -> { delta: 真实计数, at: 最近同步时间 }
+  try {
+    var rawCache = JSON.parse(localStorage.getItem(VIEWS_CACHE_KEY) || '{}');
+    if (rawCache && typeof rawCache === 'object') viewCache = rawCache;
+  } catch (e) { /* ignore */ }
+  function saveViewCache() {
+    try { localStorage.setItem(VIEWS_CACHE_KEY, JSON.stringify(viewCache)); } catch (e) { /* ignore */ }
+  }
+  articles.forEach(function (a) {
+    var base = Number(a.views) || 0;
+    a.baseViews = base;
+    var c = viewCache[a.slug];
+    if (c && Number.isFinite(c.delta) && c.delta >= 0) a.views = base + c.delta;
+  });
 
   var app = document.getElementById('app');
   var dialog = document.getElementById('search-dialog');
@@ -143,9 +164,81 @@
         '<time datetime="' + ymd(a.createdAt) + '">' + fmtDate(a.createdAt) + '</time>' +
         '<a href="' + catHref(catOf(a)) + '" rel="tag">' + esc(labelOf(a)) + '</a>' +
         '<span>约 ' + a.readMin + ' 分钟</span>' +
-        '<span class="views">' + fmtViews(a.views) + ' 次阅读</span>' +
+        '<span class="views" data-views-slug="' + esc(a.slug) + '">' + fmtViews(a.views) + ' 次阅读</span>' +
       '</div>'
     );
+  }
+
+  /* ---------------- 真实阅读量计数 ---------------- */
+  function viewsRequest(path) {
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : 0;
+    return fetch(VIEWS_API + path, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
+      .then(function (res) {
+        if (res.status === 404) return 0; // 新文章还没有被计数过
+        if (!res.ok) return null;
+        return res.json().then(function (data) {
+          return data && typeof data.value === 'number' ? data.value : null;
+        });
+      })
+      .catch(function () { return null; })
+      .then(function (v) { if (timer) clearTimeout(timer); return v; });
+  }
+
+  function applyViewsDelta(slug, delta) {
+    var a = bySlug[slug];
+    if (!a) return;
+    a.views = a.baseViews + delta;
+    viewCache[slug] = { delta: delta, at: Date.now() };
+    saveViewCache();
+    app.querySelectorAll('[data-views-slug]').forEach(function (el) {
+      if (el.getAttribute('data-views-slug') === slug) el.textContent = fmtViews(a.views) + ' 次阅读';
+    });
+  }
+
+  // 打开文章详情页：计数 +1，并用服务端返回的真实计数刷新显示
+  function countArticleView(slug) {
+    viewsRequest('/hit/' + encodeURIComponent(VIEWS_NS) + '/' + encodeURIComponent(slug))
+      .then(function (v) { if (v != null) applyViewsDelta(slug, v); });
+  }
+
+  // 列表页：对滚动进入视口的文章按需拉取最新计数（带 TTL 缓存与并发限制）
+  var viewSyncQueue = [];
+  var viewSyncActive = 0;
+  var viewObserver = null;
+  function pumpViewSync() {
+    while (viewSyncActive < 2 && viewSyncQueue.length) {
+      (function (slug) {
+        viewSyncActive++;
+        viewsRequest('/get/' + encodeURIComponent(VIEWS_NS) + '/' + encodeURIComponent(slug))
+          .then(function (v) {
+            if (v != null) applyViewsDelta(slug, v);
+            viewSyncActive--;
+            setTimeout(pumpViewSync, 120);
+          });
+      })(viewSyncQueue.shift());
+    }
+  }
+  function enqueueViewSync(slug) {
+    var c = viewCache[slug];
+    if (c && c.at && Date.now() - c.at < VIEWS_TTL) return;
+    if (viewSyncQueue.indexOf(slug) >= 0) return;
+    viewSyncQueue.push(slug);
+    pumpViewSync();
+  }
+  function observeViewCounters() {
+    if (viewObserver) { viewObserver.disconnect(); viewObserver = null; }
+    var els = app.querySelectorAll('.views[data-views-slug]');
+    if (!els.length || typeof IntersectionObserver !== 'function') return;
+    viewObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        viewObserver.unobserve(en.target);
+        enqueueViewSync(en.target.getAttribute('data-views-slug'));
+      });
+    }, { rootMargin: '200px' });
+    els.forEach(function (el) { viewObserver.observe(el); });
   }
 
   function postListHtml(list) {
@@ -545,6 +638,7 @@
   function render() {
     if (tocCleanup) { tocCleanup(); tocCleanup = null; }
     if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = ''; }
+    if (viewObserver) { viewObserver.disconnect(); viewObserver = null; }
 
     var r = parseRoute();
     var routeKey = r.path;
@@ -606,6 +700,8 @@
 
     if (after) after();
     if (routeKey === '/projects') refreshProjectsFromGithub();
+    if (r.parts[0] === 'post' && bySlug[r.parts[1] || '']) countArticleView(r.parts[1] || '');
+    else observeViewCounters();
     window.scrollTo(0, 0);
   }
 

@@ -23,9 +23,10 @@
 - **Github 项目**：展示仓库列表，实时拉取 GitHub API 的 star / fork 数据，按 star 降序、创建时间倒序排列
 - **关于页**：左侧个人介绍 + 右侧圆角方形头像，联系方式（支持复制微信号）
 - **明暗模式**：跟随系统偏好并支持手动切换，偏好保存在本地
+- **阅读量统计**：打开文章时通过公开计数器服务（Abacus）自动 +1 并实时刷新，`data.js` 中的 views 作为历史基数
 - **点赞**：页脚点赞按钮（当前为本地模拟演示数据）
 
-> 阅读次数与点赞目前为前端本地模拟数据，尚未接入持久化统计。
+> 点赞目前为本地模拟演示数据；阅读量已接入真实计数。
 
 ## 快速开始
 
@@ -85,9 +86,10 @@ A personal knowledge blog static site with a paper-and-ink minimalist style, mod
 - **Github projects**: repository list fetching live star / fork data from the GitHub API, sorted by stars descending then creation time descending
 - **About page**: intro text on the left and a rounded-square avatar on the right, contact details with one-click copy for WeChat ID
 - **Light / dark mode**: follows system preference and supports manual toggle, saved locally
+- **View counting**: opening a post increments a public counter (Abacus) by 1 and refreshes the number live; `views` in `data.js` serves as the historical baseline
 - **Likes**: footer like button (currently simulated locally for demo)
 
-> View counts and likes are currently locally simulated in the browser, not backed by persistent tracking yet.
+> Likes are still simulated locally; view counts are backed by real counting.
 
 ## Quick start
 
