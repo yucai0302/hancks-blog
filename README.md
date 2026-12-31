@@ -48,7 +48,7 @@ python -m http.server 4173
 ├── index.html            # 入口页面与搜索对话框
 ├── demo.css              # 纸墨极简风格样式（明暗两套配色）
 ├── demo.js               # hash 路由、页面渲染、搜索、目录、主题切换
-├── data.js               # 文章与项目数据（71 篇文章 + 13 个仓库）
+├── data.js               # 文章与项目数据（72 篇文章 + 13 个仓库）
 ├── images/
 │   └── avatar.jpg        # 关于页头像
 ├── favicon.svg           # 站点图标（H' 墨色方块，另配 favicon.ico / apple-touch-icon.png）
@@ -112,7 +112,7 @@ Live site: <https://hancks-blog.traesite.cn>
 ├── index.html            # Entry page and search dialog
 ├── demo.css              # Paper-and-ink minimalist styles (light and dark themes)
 ├── demo.js               # Hash router, page rendering, search, TOC, theme toggle
-├── data.js               # Article and repository data (71 posts + 13 repos)
+├── data.js               # Article and repository data (72 posts + 13 repos)
 ├── images/
 │   └── avatar.jpg        # About page avatar
 ├── favicon.svg           # Site icon (ink square with H', plus favicon.ico / apple-touch-icon.png)

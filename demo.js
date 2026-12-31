@@ -432,6 +432,7 @@
           '<ul class="contact-list">' +
             '<li><span class="who">GitHub</span><a href="' + GITHUB_PROFILE + '" target="_blank" rel="noreferrer">github.com/' + GITHUB_OWNER + '</a><span class="via">我的代码基地</span></li>' +
             '<li><span class="who">Trae 社区</span><a href="https://forum.trae.cn/u/hancksliu/summary" target="_blank" rel="noreferrer">forum.trae.cn/u/hancksliu</a><span class="via">我在社区的主页</span></li>' +
+            '<li><span class="who">视频网站</span><a href="https://hancksliu-ctv-collection.traesite.cn/" target="_blank" rel="noreferrer">hancksliu-ctv-collection.traesite.cn</a><span class="via">我的个人视频网站</span></li>' +
             '<li><span class="who">邮箱</span><a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a><span class="via">最可靠的联系渠道</span></li>' +
             '<li><span class="who">微信</span><span class="via">' + WECHAT_ID + '</span><button type="button" class="copy-btn" data-copy="' + WECHAT_ID + '">复制</button><span class="via">加好友请备注来意</span></li>' +
           '</ul>' +
