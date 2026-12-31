@@ -51,6 +51,7 @@ python -m http.server 4173
 ├── data.js               # 文章与项目数据（71 篇文章 + 13 个仓库）
 ├── images/
 │   └── avatar.jpg        # 关于页头像
+├── favicon.svg           # 站点图标（H' 墨色方块，另配 favicon.ico / apple-touch-icon.png）
 ├── vendor/               # 本地化依赖：marked / highlight.js / KaTeX
 └── docs/screenshots/     # README 截图
 ```
@@ -114,6 +115,7 @@ Live site: <https://hancks-blog.traesite.cn>
 ├── data.js               # Article and repository data (71 posts + 13 repos)
 ├── images/
 │   └── avatar.jpg        # About page avatar
+├── favicon.svg           # Site icon (ink square with H', plus favicon.ico / apple-touch-icon.png)
 ├── vendor/               # Local dependencies: marked / highlight.js / KaTeX
 └── docs/screenshots/     # README screenshots
 ```
